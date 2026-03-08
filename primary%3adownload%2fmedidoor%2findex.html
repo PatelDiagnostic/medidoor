@@ -1,0 +1,559 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=1200">
+    <title>MediDoor | Advanced Diagnostics & Home Collection in Udaipur</title>
+    <style>
+        /* Base & Reset */
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+        
+        /* Body updated with min-width to enforce desktop layout */
+        body { background-color: #f8f9fa; color: #333; line-height: 1.6; min-width: 1200px; overflow-x: auto; }
+        a { text-decoration: none; color: inherit; }
+        
+        /* Top Utility Bar */
+        .top-bar { background-color: #0a4a7b; color: white; padding: 10px 5%; display: flex; justify-content: space-between; font-size: 13px; font-weight: 500; }
+        .top-bar-links a { margin-left: 20px; color: #e8f4fd; display: inline-flex; align-items: center; gap: 5px; }
+        .top-bar-links a:hover { color: #ffffff; text-decoration: underline; }
+
+        /* Main Navigation */
+        .navbar { background: white; padding: 15px 5%; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 2px 10px rgba(0,0,0,0.05); position: sticky; top: 0; z-index: 100; }
+        
+        /* EXACT LOGO CODE BLOCK - DO NOT ALTER */
+        .logo-container { width: 180px; flex-shrink: 0; }
+        
+        /* Search Bar & Auto-Suggest Dropdown CSS */
+        .search-wrapper { flex: 1; max-width: 600px; margin: 0 40px; position: relative; z-index: 1000; }
+        .search-input-container { display: flex; border: 1px solid #ccc; border-radius: 6px; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.02); background: white; }
+        .location-select { background: #f1f5f9; border: none; padding: 12px; border-right: 1px solid #ccc; outline: none; font-weight: bold; color: #0a4a7b; cursor: pointer; }
+        .search-bar { flex: 1; padding: 12px 15px; border: none; outline: none; font-size: 15px; }
+        .search-btn { background: #bc172c; color: white; border: none; padding: 0 25px; cursor: pointer; font-weight: bold; transition: background 0.3s; }
+        .search-btn:hover { background: #a01426; }
+        
+        .search-dropdown { position: absolute; top: 100%; left: 0; right: 0; background: white; border: 1px solid #ccc; border-top: none; border-radius: 0 0 6px 6px; box-shadow: 0 8px 20px rgba(0,0,0,0.15); max-height: 350px; overflow-y: auto; display: none; margin-top: -2px; }
+        .search-dropdown-item { padding: 12px 15px; cursor: pointer; border-bottom: 1px solid #eee; display: flex; justify-content: space-between; align-items: center; transition: background 0.2s; }
+        .search-dropdown-item:last-child { border-bottom: none; }
+        .search-dropdown-item:hover { background: #f4f8fb; color: #0a4a7b; font-weight: bold; }
+        
+        .nav-actions { display: flex; align-items: center; gap: 15px; }
+        .call-btn { background: #e8f4fd; color: #0a4a7b; padding: 10px 20px; border-radius: 6px; font-weight: bold; border: 1px solid #0a4a7b; transition: all 0.3s; }
+        .call-btn:hover { background: #0a4a7b; color: white; }
+
+        /* Secondary Nav */
+        .sec-nav { background: white; padding: 12px 5%; border-bottom: 1px solid #eee; display: flex; gap: 35px; font-size: 14.5px; font-weight: 600; color: #444; overflow-x: auto; white-space: nowrap; }
+        .sec-nav a { padding-bottom: 5px; border-bottom: 2px solid transparent; transition: all 0.2s; }
+        .sec-nav a:hover { color: #bc172c; border-bottom-color: #bc172c; }
+
+        /* Trust Banner */
+        .trust-banner { background: #eaf5eb; color: #2d7a38; padding: 10px 5%; text-align: center; font-size: 14px; font-weight: 600; display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; }
+        .trust-banner span { display: flex; align-items: center; gap: 8px; }
+
+        /* Hero Section */
+        .hero { background: linear-gradient(135deg, #0a4a7b 0%, #0d60a1 100%); color: white; padding: 70px 5%; display: flex; justify-content: space-between; align-items: center; }
+        .hero-content { max-width: 600px; }
+        .hero-content h1 { font-size: 42px; margin-bottom: 20px; line-height: 1.2; }
+        .hero-content p { font-size: 18px; margin-bottom: 30px; opacity: 0.95; line-height: 1.5; }
+        .hero-buttons { display: flex; gap: 15px; flex-wrap: wrap; }
+        .btn-primary { background: #25D366; color: white; padding: 14px 28px; border-radius: 6px; font-weight: bold; font-size: 16px; display: inline-flex; align-items: center; gap: 8px; box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3); transition: transform 0.2s; }
+        .btn-primary:hover { transform: translateY(-2px); background: #20bd5a; }
+        .btn-secondary { background: white; color: #0a4a7b; padding: 14px 28px; border-radius: 6px; font-weight: bold; font-size: 16px; display: inline-flex; align-items: center; gap: 8px; transition: background 0.2s; }
+        .btn-secondary:hover { background: #f1f5f9; }
+
+        /* Section Titles */
+        .section-header { text-align: left; margin: 60px 0 30px; border-left: 5px solid #bc172c; padding-left: 15px; }
+        .section-header h2 { font-size: 28px; color: #0a4a7b; }
+        .section-header p { color: #666; margin-top: 5px; font-size: 16px; }
+        .container { padding: 0 5%; max-width: 1400px; margin: 0 auto; }
+
+        /* Test Cards - STRICTLY 4 IN 1 ROW */
+        .package-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .package-card { background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 20px rgba(0,0,0,0.06); border-top: 5px solid #0a4a7b; position: relative; display: flex; flex-direction: column; }
+        .tag { position: absolute; top: 15px; right: 15px; background: #fff3cd; color: #856404; font-size: 12px; padding: 5px 10px; border-radius: 4px; font-weight: bold; border: 1px solid #ffeeba; }
+        
+        .test-svg-icon { width: 45px; height: 45px; margin-bottom: 15px; color: #bc172c; }
+        
+        .package-card h3 { font-size: 20px; margin-bottom: 15px; color: #222; }
+        .includes { font-size: 14px; color: #555; margin-bottom: 8px; display: flex; align-items: flex-start; gap: 8px; }
+        .includes-list { margin: 15px 0 25px; padding-left: 20px; color: #666; font-size: 13.5px; flex-grow: 1; }
+        .includes-list li { margin-bottom: 5px; }
+        
+        .btn-action-outline { display: block; width: 100%; text-align: center; background: white; border: 2px solid #0a4a7b; color: #0a4a7b; padding: 12px; border-radius: 6px; font-weight: bold; font-size: 15px; cursor: pointer; transition: 0.3s; margin-bottom: 10px; }
+        .btn-action-outline:hover { background: #0a4a7b; color: white; }
+        .btn-action-fill { display: block; width: 100%; text-align: center; background: #bc172c; border: 2px solid #bc172c; color: white; padding: 12px; border-radius: 6px; font-weight: bold; font-size: 15px; cursor: pointer; transition: 0.3s; }
+        .btn-action-fill:hover { background: #a01426; border-color: #a01426; }
+
+        /* Health Package Inquiry Banner */
+        .package-inquiry-banner { background: linear-gradient(135deg, #f4f8fb 0%, #e8f4fd 100%); border: 2px dashed #0a4a7b; border-radius: 12px; padding: 40px; text-align: center; margin-top: 50px; }
+        .package-inquiry-banner h2 { color: #0a4a7b; font-size: 28px; margin-bottom: 15px; }
+        .package-inquiry-banner p { color: #555; font-size: 18px; margin-bottom: 25px; max-width: 800px; margin-left: auto; margin-right: auto; }
+        .inquiry-buttons { display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+
+        /* Process & Feature Grids - STRICTLY 1 ROW (4 COLUMNS) */
+        .process-grid, .features-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 30px; margin-top: 20px; }
+        
+        .process-box { background: white; padding: 30px; border-radius: 10px; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.04); position: relative; border: 1px solid #eef2f5; }
+        .process-number { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: #bc172c; color: white; width: 35px; height: 35px; display: flex; align-items: center; justify-content: center; border-radius: 50%; font-weight: bold; font-size: 18px; border: 3px solid #f8f9fa; }
+        .process-icon { width: 50px; height: 50px; margin: 15px auto; color: #0a4a7b; }
+        .process-box h4 { color: #0a4a7b; font-size: 18px; margin-bottom: 10px; }
+        .process-box p { font-size: 14px; color: #666; }
+
+        .feature-box { display: flex; gap: 15px; background: white; padding: 25px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.03); border: 1px solid #f0f0f0; }
+        .feature-icon { font-size: 35px; flex-shrink: 0; }
+        .feature-text h4 { color: #0a4a7b; margin-bottom: 8px; font-size: 18px; }
+        .feature-text p { font-size: 14px; color: #666; }
+
+        /* Footer */
+        footer { background: #1a2332; color: white; padding: 60px 5% 20px; margin-top: 70px; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 40px; margin-bottom: 40px; }
+        .footer-grid h4 { margin-bottom: 20px; color: #fff; font-size: 18px; border-bottom: 2px solid #bc172c; padding-bottom: 10px; display: inline-block; }
+        .footer-grid p, .footer-grid a { color: #abb2bf; font-size: 15px; line-height: 2; display: block; transition: color 0.2s; }
+        .footer-grid a:hover { color: #ffffff; text-decoration: underline; }
+    </style>
+</head>
+<body>
+
+    <div class="top-bar">
+        <div>🕒 Booking Open 24/7 | 🏠 Safe Home Collection in Udaipur</div>
+        <div class="top-bar-links">
+            <a href="tel:+918209746239">📞 +91 8209746239</a>
+            <a href="mailto:PatelDiagnosticUdaipur@gmail.com">✉️ Email Us</a>
+        </div>
+    </div>
+
+    <nav class="navbar">
+        <div class="logo-container">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 230" width="100%" height="auto" style="max-width: 450px;">
+              <style>
+                .logotext { font-family: 'Arial', sans-serif; font-weight: 900; font-size: 145px; letter-spacing: -2px; }
+                .tagline { font-family: 'Arial', sans-serif; font-size: 31px; fill: #ffffff; font-weight: normal; letter-spacing: 0px;}
+              </style>
+              <text x="10" y="130" class="logotext">
+                <tspan fill="#0a4a7b">Medi</tspan><tspan fill="#bc172c">Door</tspan>
+              </text>
+              <rect x="10" y="145" width="655" height="55" fill="#0a4a7b" rx="4" ry="4" />
+              <text x="337" y="183" class="tagline" text-anchor="middle">A Home Blood Collection Provider</text>
+            </svg>
+            </div>
+
+        <div class="search-wrapper">
+            <div class="search-input-container">
+                <select class="location-select">
+                    <option>📍 Udaipur</option>
+                </select>
+                <input type="text" id="searchInput" class="search-bar" placeholder="Search from 100+ Tests (e.g., CBC, Thyroid)..." autocomplete="off">
+                <button id="searchBtn" class="search-btn">Search</button>
+            </div>
+            <div id="searchDropdown" class="search-dropdown"></div>
+        </div>
+
+        <div class="nav-actions">
+            <a href="tel:+918209746239" class="call-btn">📞 Request Callback</a>
+        </div>
+    </nav>
+
+    <div class="sec-nav">
+        <a href="#">Home</a>
+        <a href="https://wa.me/918209746239?text=Hi,%20I%20would%20like%20to%20upload%20my%20prescription%20for%20a%20home%20blood%20test." target="_blank">Upload Prescription</a>
+        <a href="https://wa.me/918209746239?text=Hi,%20I%20want%20to%20book%20a%20lab%20test." target="_blank">Book Lab Tests</a>
+        <a href="https://wa.me/918209746239?text=Hi,%20how%20should%20I%20prepare%20for%20my%20test?" target="_blank">How to Prepare</a>
+        <a href="tel:+918209746239">Contact Us</a>
+    </div>
+
+    <div class="trust-banner">
+        <span>🔬 Certified Lab Partners</span>
+        <span>⚡ 100% Accurate Reports</span>
+        <span>🏠 Free Home Sample Collection</span>
+        <span>📱 Digital Reports on WhatsApp</span>
+    </div>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Expert Diagnostics, Delivered to Your Doorstep.</h1>
+            <p>Skip the clinic queues. Book highly accurate blood tests online and let our certified phlebotomists collect samples from your home safely and hygienically.</p>
+            <div class="hero-buttons">
+                <a href="https://wa.me/918209746239?text=Hi,%20I%20want%20to%20book%20a%20home%20blood%20collection." class="btn-primary" target="_blank">💬 Book via WhatsApp</a>
+                <a href="https://wa.me/918209746239?text=Hi,%20I%20would%20like%20to%20upload%20my%20prescription%20for%20a%20home%20blood%20test." class="btn-secondary" target="_blank">📄 Upload Prescription</a>
+            </div>
+        </div>
+        <div class="hero-image">
+            <div style="width: 250px; height: 250px; background: rgba(255,255,255,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 4px solid rgba(255,255,255,0.2);">
+                <span style="font-size: 80px;">🛵🩸</span>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+
+        <div class="section-header">
+            <h2>Frequently Booked Lab Tests</h2>
+            <p>Individual parameters for routine checkups and doctor prescriptions</p>
+        </div>
+        <div class="package-grid">
+            
+            <div class="package-card">
+                <span class="tag">Most Booked</span>
+                <svg class="test-svg-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M7 2h10v3H7z"/><path d="M8 5h8v12a4 4 0 0 1-8 0z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12h8v5a4 4 0 0 1-8 0z"/>
+                </svg>
+                <h3>Complete Blood Count (CBC)</h3>
+                <div class="includes">🩸 Sample Type: Blood</div>
+                <div class="includes">⏱️ Fasting Required: No</div>
+                <div class="includes-list">
+                    <strong>Used to detect:</strong>
+                    <ul>
+                        <li>Anemia and Hemoglobin levels</li>
+                        <li>Infection and Inflammation</li>
+                        <li>Overall general health</li>
+                    </ul>
+                </div>
+                <a href="https://wa.me/918209746239?text=What%20is%20the%20price%20for%20the%20Complete%20Blood%20Count%20(CBC)%20test?" class="btn-action-outline" target="_blank">Enquire Price</a>
+                <a href="https://wa.me/918209746239?text=Hi,%20I%20want%20to%20book%20the%20Complete%20Blood%20Count%20(CBC)%20test." class="btn-action-fill" target="_blank">Book Test Now</a>
+            </div>
+
+            <div class="package-card">
+                <svg class="test-svg-icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none">
+                    <path d="M12 8c-2-2-5-2-7 0-2 3-1 6 1 8 2 2 4 1 6-2 2 3 4 4 6 2 2-2 3-5 1-8-2-2-5-2-7 0z"/>
+                </svg>
+                <h3>Thyroid Profile Total</h3>
+                <div class="includes">🩸 Sample Type: Blood</div>
+                <div class="includes">⏱️ Fasting Required: Preferred</div>
+                <div class="includes-list">
+                    <strong>Used to detect:</strong>
+                    <ul>
+                        <li>Hypothyroidism (underactive)</li>
+                        <li>Hyperthyroidism (overactive)</li>
+                        <li>Gland function disorders</li>
+                    </ul>
+                </div>
+                <a href="https://wa.me/918209746239?text=What%20is%20the%20price%20for%20the%20Thyroid%20Profile%20test?" class="btn-action-outline" target="_blank">Enquire Price</a>
+                <a href="https://wa.me/918209746239?text=Hi,%20I%20want%20to%20book%20the%20Thyroid%20Profile%20test." class="btn-action-fill" target="_blank">Book Test Now</a>
+            </div>
+
+            <div class="package-card">
+                <svg class="test-svg-icon" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M12 2c-5.33 4.55-8 8.48-8 11.8a8 8 0 0 0 16 0c0-3.32-2.67-7.25-8-11.8zm0 18a6 6 0 0 1-6-6c0-2.3 2-5.4 6-9.1 4 3.7 6 6.8 6 9.1a6 6 0 0 1-6 6z"/>
+                </svg>
+                <h3>HbA1c (Blood Sugar)</h3>
+                <div class="includes">🩸 Sample Type: Blood</div>
+                <div class="includes">⏱️ Fasting Required: No</div>
+                <div class="includes-list">
+                    <strong>Used to detect:</strong>
+                    <ul>
+                        <li>Pre-diabetes symptoms</li>
+                        <li>Type 1 & Type 2 Diabetes</li>
+                        <li>3-month average blood sugar</li>
+                    </ul>
+                </div>
+                <a href="https://wa.me/918209746239?text=What%20is%20the%20price%20for%20the%20HbA1c%20test?" class="btn-action-outline" target="_blank">Enquire Price</a>
+                <a href="https://wa.me/918209746239?text=Hi,%20I%20want%20to%20book%20the%20HbA1c%20test." class="btn-action-fill" target="_blank">Book Test Now</a>
+            </div>
+
+            <div class="package-card">
+                <svg class="test-svg-icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+                <h3>Lipid Profile</h3>
+                <div class="includes">🩸 Sample Type: Blood</div>
+                <div class="includes">⏱️ Fasting Required: Yes</div>
+                <div class="includes-list">
+                    <strong>Used to detect:</strong>
+                    <ul>
+                        <li>Good (HDL) & Bad (LDL) Cholesterol</li>
+                        <li>Risk of cardiovascular diseases</li>
+                        <li>Triglyceride levels</li>
+                    </ul>
+                </div>
+                <a href="https://wa.me/918209746239?text=What%20is%20the%20price%20for%20the%20Lipid%20Profile%20test?" class="btn-action-outline" target="_blank">Enquire Price</a>
+                <a href="https://wa.me/918209746239?text=Hi,%20I%20want%20to%20book%20the%20Lipid%20Profile%20test." class="btn-action-fill" target="_blank">Book Test Now</a>
+            </div>
+
+            <div class="package-card">
+                <svg class="test-svg-icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none">
+                    <path d="M21 9c0-3-2-5-5-5S10 6 7 7 3 10 3 13c0 4 4 6 8 6 3 0 8-2 10-5V9z"/>
+                </svg>
+                <h3>Liver Function Test (LFT)</h3>
+                <div class="includes">🩸 Sample Type: Blood</div>
+                <div class="includes">⏱️ Fasting Required: No</div>
+                <div class="includes-list">
+                    <strong>Used to detect:</strong>
+                    <ul>
+                        <li>Liver infections (Hepatitis)</li>
+                        <li>Liver damage or disease</li>
+                        <li>Bilirubin, SGOT, and SGPT levels</li>
+                    </ul>
+                </div>
+                <a href="https://wa.me/918209746239?text=What%20is%20the%20price%20for%20the%20Liver%20Function%20Test%20(LFT)?" class="btn-action-outline" target="_blank">Enquire Price</a>
+                <a href="https://wa.me/918209746239?text=Hi,%20I%20want%20to%20book%20the%20Liver%20Function%20Test%20(LFT)." class="btn-action-fill" target="_blank">Book Test Now</a>
+            </div>
+
+            <div class="package-card">
+                <svg class="test-svg-icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none">
+                    <path d="M6 15c-2 0-3-2-3-5s2-6 5-6 6 2 6 5v6M18 9c2 0 3 2 3 5s-2 6-5 6-6-2-6-5V9"/>
+                </svg>
+                <h3>Kidney Function Test (KFT)</h3>
+                <div class="includes">🩸 Sample Type: Blood</div>
+                <div class="includes">⏱️ Fasting Required: No</div>
+                <div class="includes-list">
+                    <strong>Used to detect:</strong>
+                    <ul>
+                        <li>Kidney diseases and conditions</li>
+                        <li>Uric acid and Creatinine levels</li>
+                        <li>Effectiveness of specific medications</li>
+                    </ul>
+                </div>
+                <a href="https://wa.me/918209746239?text=What%20is%20the%20price%20for%20the%20Kidney%20Function%20Test%20(KFT)?" class="btn-action-outline" target="_blank">Enquire Price</a>
+                <a href="https://wa.me/918209746239?text=Hi,%20I%20want%20to%20book%20the%20Kidney%20Function%20Test%20(KFT)." class="btn-action-fill" target="_blank">Book Test Now</a>
+            </div>
+
+            <div class="package-card">
+                <svg class="test-svg-icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none">
+                    <circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                </svg>
+                <h3>Vitamin D3 Test</h3>
+                <div class="includes">🩸 Sample Type: Blood</div>
+                <div class="includes">⏱️ Fasting Required: No</div>
+                <div class="includes-list">
+                    <strong>Used to detect:</strong>
+                    <ul>
+                        <li>Bone health and weaknesses</li>
+                        <li>General immunity levels</li>
+                        <li>Calcium absorption issues</li>
+                    </ul>
+                </div>
+                <a href="https://wa.me/918209746239?text=What%20is%20the%20price%20for%20the%20Vitamin%20D3%20test?" class="btn-action-outline" target="_blank">Enquire Price</a>
+                <a href="https://wa.me/918209746239?text=Hi,%20I%20want%20to%20book%20the%20Vitamin%20D3%20test." class="btn-action-fill" target="_blank">Book Test Now</a>
+            </div>
+
+            <div class="package-card">
+                <svg class="test-svg-icon" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" fill="none">
+                    <rect x="4" y="9" width="16" height="6" rx="3"/><path d="M12 9v6"/>
+                </svg>
+                <h3>Vitamin B12 Test</h3>
+                <div class="includes">🩸 Sample Type: Blood</div>
+                <div class="includes">⏱️ Fasting Required: No</div>
+                <div class="includes-list">
+                    <strong>Used to detect:</strong>
+                    <ul>
+                        <li>Nerve function and numbness</li>
+                        <li>Chronic fatigue and weakness</li>
+                        <li>Anemia and cognitive issues</li>
+                    </ul>
+                </div>
+                <a href="https://wa.me/918209746239?text=What%20is%20the%20price%20for%20the%20Vitamin%20B12%20test?" class="btn-action-outline" target="_blank">Enquire Price</a>
+                <a href="https://wa.me/918209746239?text=Hi,%20I%20want%20to%20book%20the%20Vitamin%20B12%20test." class="btn-action-fill" target="_blank">Book Test Now</a>
+            </div>
+
+        </div>
+
+        <div class="package-inquiry-banner">
+            <h2>Looking for a Complete Health checkup?</h2>
+            <p>We offer customized, affordable full-body health packages tailored to your age, lifestyle, and medical history. Speak with our experts to find the best preventive package for you or your family members.</p>
+            <div class="inquiry-buttons">
+                <a href="https://wa.me/918209746239?text=Hi,%20I%20want%20to%20inquire%20about%20Complete%20Health%20Checkup%20Packages." class="btn-primary" target="_blank">💬 Message on WhatsApp for Packages</a>
+            </div>
+        </div>
+
+        <div class="section-header" style="margin-top: 80px;">
+            <h2>How to Book Your Test</h2>
+            <p>A simple, hassle-free process designed for your comfort</p>
+        </div>
+        <div class="process-grid">
+            <div class="process-box">
+                <div class="process-number">1</div>
+                <svg class="process-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+                <h4>Choose Your Test</h4>
+                <p>Browse our list of tests online or upload your doctor's prescription directly.</p>
+            </div>
+            
+            <div class="process-box">
+                <div class="process-number">2</div>
+                <svg class="process-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+                </svg>
+                <h4>Contact Us to Book</h4>
+                <p>Click "Book Test Now" to instantly message us on WhatsApp or call us directly.</p>
+            </div>
+
+            <div class="process-box">
+                <div class="process-number">3</div>
+                <svg class="process-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path><polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                <h4>Home Collection</h4>
+                <p>Our expert phlebotomist will arrive at your address at your chosen time slot.</p>
+            </div>
+
+            <div class="process-box">
+                <div class="process-number">4</div>
+                <svg class="process-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline>
+                </svg>
+                <h4>Get Digital Reports</h4>
+                <p>Secure, accurate digital reports will be sent directly to your WhatsApp and Email.</p>
+            </div>
+        </div>
+
+        <div class="section-header" style="margin-top: 80px;">
+            <h2>Why Book With MediDoor?</h2>
+            <p>We bring premium healthcare standards directly to your living room</p>
+        </div>
+        <div class="features-grid">
+            <div class="feature-box">
+                <div class="feature-icon">🏠</div>
+                <div class="feature-text">
+                    <h4>Home Collection</h4>
+                    <p>Comfortable sample collection from your home or office at your preferred time.</p>
+                </div>
+            </div>
+            <div class="feature-box">
+                <div class="feature-icon">👨‍⚕️</div>
+                <div class="feature-text">
+                    <h4>Trained Professionals</h4>
+                    <p>Our phlebotomists are highly trained to ensure painless and safe blood withdrawal.</p>
+                </div>
+            </div>
+            <div class="feature-box">
+                <div class="feature-icon">🔬</div>
+                <div class="feature-text">
+                    <h4>Accurate Results</h4>
+                    <p>Samples are processed in certified laboratory partners using advanced equipment.</p>
+                </div>
+            </div>
+            <div class="feature-box">
+                <div class="feature-icon">📱</div>
+                <div class="feature-text">
+                    <h4>Smart Digital Reports</h4>
+                    <p>Access your medical reports online via WhatsApp and Email promptly.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <div class="container" style="padding: 0;">
+            <div class="footer-grid">
+                <div>
+                    <h4>About MediDoor</h4>
+                    <p>We are Udaipur's premier 100% online diagnostic booking platform. Our mission is to make diagnostic testing accessible, reliable, and entirely hassle-free through home collection services.</p>
+                </div>
+                <div>
+                    <h4>Popular Tests</h4>
+                    <a href="#">Complete Blood Count (CBC)</a>
+                    <a href="#">Thyroid Profiles</a>
+                    <a href="#">HbA1c / Diabetes</a>
+                    <a href="#">Liver Function Test (LFT)</a>
+                    <a href="#">Kidney Function Test (KFT)</a>
+                </div>
+                <div>
+                    <h4>Patient Support</h4>
+                    <a href="https://wa.me/918209746239?text=Hi,%20I%20would%20like%20to%20upload%20my%20prescription." target="_blank">Upload Prescription</a>
+                    <a href="#">Refund Policy</a>
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms & Conditions</a>
+                </div>
+                <div>
+                    <h4>Contact Us</h4>
+                    <p>📍 Serving all areas in Udaipur, Rajasthan</p>
+                    <p style="color: #fff; font-weight: bold; margin-top: 10px;">Call to Book:</p>
+                    <p>📞 +91 8209746239</p>
+                    <p style="color: #fff; font-weight: bold; margin-top: 10px;">WhatsApp Support:</p>
+                    <p>💬 +91 8209746239</p>
+                </div>
+            </div>
+            <div style="text-align: center; border-top: 1px solid #2c3545; padding-top: 20px; font-size: 14px; color: #888;">
+                &copy; 2026 MediDoor Home Blood Collection Services. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Array of 100+ Blood Tests
+        const allTests = [
+            "Complete Blood Count (CBC)", "Thyroid Profile Total (T3, T4, TSH)", "Free Thyroid Profile (FT3, FT4, TSH)", 
+            "HbA1c (Glycosylated Hemoglobin)", "Fasting Blood Sugar (FBS)", "Post Prandial Blood Sugar (PPBS)", 
+            "Random Blood Sugar (RBS)", "Lipid Profile", "Liver Function Test (LFT)", "Kidney Function Test (KFT)", 
+            "Vitamin D (25-OH)", "Vitamin D3", "Vitamin B12", "Calcium", "Iron Profile", "Ferritin", "Uric Acid", "Creatinine", 
+            "Blood Urea Nitrogen (BUN)", "SGOT (AST)", "SGPT (ALT)", "Bilirubin (Total, Direct, Indirect)", 
+            "Alkaline Phosphatase (ALP)", "Total Protein, Albumin, Globulin", "Sodium", "Potassium", "Chloride", 
+            "Electrolytes Panel", "C-Reactive Protein (CRP)", "Erythrocyte Sedimentation Rate (ESR)", "Insulin Fasting", 
+            "Prolactin", "Follicle Stimulating Hormone (FSH)", "Luteinizing Hormone (LH)", "Testosterone (Total)", 
+            "Testosterone (Free)", "Estrogen (Estradiol)", "Progesterone", "Prostate Specific Antigen (PSA)", 
+            "Carcinoembryonic Antigen (CEA)", "CA-125 (Ovarian Cancer Marker)", "CA 15-3 (Breast Cancer Marker)", 
+            "CA 19-9 (Pancreatic Cancer Marker)", "D-Dimer", "Widal Test (Typhoid)", "Dengue NS1 Antigen", 
+            "Dengue IgG & IgM", "Malaria Antigen (Pf/Pv)", "Typhidot (IgM/IgG)", "HIV 1 & 2 Antibodies", 
+            "HBsAg (Hepatitis B)", "Anti-HCV (Hepatitis C)", "VDRL (Syphilis)", "Blood Group & Rh Type", 
+            "Prothrombin Time (PT/INR)", "Activated Partial Thromboplastin Time (APTT)", "Amylase", "Lipase", 
+            "CPK-Total", "CPK-MB", "LDH (Lactate Dehydrogenase)", "Troponin I", "Troponin T", "Magnesium", 
+            "Phosphorus (Inorganic)", "Zinc", "Copper", "Blood Lead Level", "Cortisol (Morning/Evening)", 
+            "Adrenocorticotropic Hormone (ACTH)", "Parathyroid Hormone (PTH)", "Homocysteine", "Anti-Nuclear Antibody (ANA)", 
+            "Rheumatoid Factor (RA Test)", "Anti-CCP", "HLA-B27", "Immunoglobulin E (IgE)", "Immunoglobulin G (IgG)", 
+            "Immunoglobulin M (IgM)", "Immunoglobulin A (IgA)", "Complement C3", "Complement C4", "Beta HCG", 
+            "Anti-Mullerian Hormone (AMH)", "Rubella IgG & IgM", "CMV IgG & IgM", "Toxoplasma IgG & IgM", 
+            "Herpes Simplex Virus (HSV) 1 & 2", "Chlamydia Trachomatis IgG/IgM", "Urine Routine & Microscopy", 
+            "Stool Routine & Microscopy", "Semen Analysis", "Sputum Culture & Sensitivity", "Blood Culture & Sensitivity", 
+            "Urine Culture & Sensitivity", "Peripheral Blood Smear", "Reticulocyte Count", "G6PD (Glucose-6-Phosphate Dehydrogenase)", 
+            "Thalassemia Profile", "Sickle Cell Test", "Coombs Test (Direct/Indirect)", "Bleeding Time (BT)", 
+            "Clotting Time (CT)", "Fibrinogen", "Protein C", "Protein S", "Lupus Anticoagulant", 
+            "Factor VIII", "Factor IX", "Apolipoprotein A1 (APO A1)", "Apolipoprotein B (APO B)", 
+            "Lipoprotein (a)", "BNP (B-type Natriuretic Peptide)", "NT-proBNP"
+        ].sort();
+
+        const searchInput = document.getElementById('searchInput');
+        const searchDropdown = document.getElementById('searchDropdown');
+
+        // Listen for typing in the search bar
+        searchInput.addEventListener('input', function() {
+            const query = this.value.toLowerCase();
+            searchDropdown.innerHTML = '';
+            
+            // Hide dropdown if search is empty
+            if (query.length === 0) {
+                searchDropdown.style.display = 'none';
+                return;
+            }
+
+            // Filter tests based on user typing
+            const filteredTests = allTests.filter(test => test.toLowerCase().includes(query));
+
+            if (filteredTests.length > 0) {
+                filteredTests.forEach(test => {
+                    const div = document.createElement('div');
+                    div.className = 'search-dropdown-item';
+                    div.innerHTML = `<span>🔍 ${test}</span> <span style="font-size:12px; color:#bc172c; font-weight:bold;">Book on WhatsApp 💬</span>`;
+                    
+                    // Click event for each test
+                    div.onclick = function() {
+                        const message = `Hi, I would like to check the price and book the *${test}* test.`;
+                        window.open(`https://wa.me/918209746239?text=${encodeURIComponent(message)}`, '_blank');
+                        searchInput.value = '';
+                        searchDropdown.style.display = 'none';
+                    };
+                    searchDropdown.appendChild(div);
+                });
+                searchDropdown.style.display = 'block';
+            } else {
+                // If no test is found
+                searchDropdown.innerHTML = '<div class="search-dropdown-item" style="color:#888;">Test not found. Click here to WhatsApp us your requirement directly.</div>';
+                searchDropdown.querySelector('.search-dropdown-item').onclick = function() {
+                    const message = `Hi, I am looking for a blood test named: *${searchInput.value}*. Can you help?`;
+                    window.open(`https://wa.me/918209746239?text=${encodeURIComponent(message)}`, '_blank');
+                    searchInput.value = '';
+                    searchDropdown.style.display = 'none';
+                };
+                searchDropdown.style.display = 'block';
+            }
+        });
+
+        // Close search dropdown when clicking anywhere else on the page
+        document.addEventListener('click', function(e) {
+            if (!document.querySelector('.search-wrapper').contains(e.target)) {
+                searchDropdown.style.display = 'none';
+            }
+        });
+    </script>
+</body>
+</html>
